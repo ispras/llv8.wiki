@@ -8,6 +8,5 @@
       * [Building with Gyp](Building with Gyp)
 * [Contributing](Contributing)
    * [Testing](Testing)
-   * [Release Process](Release Process)
    * [Cpp Style Guide](Cpp Style Guide)
 * Documentation
