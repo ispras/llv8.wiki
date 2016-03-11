@@ -1,5 +1,6 @@
-* [What is V8?](Home)
+* [What is LLV8?](Home)
 * [Introduction](Introduction)
+* [Design documentation](Design doc)
 * Usage
    * Building from Source
       * [Checking out source](Checking out source)
