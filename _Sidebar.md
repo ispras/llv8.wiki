@@ -1,5 +1,4 @@
 * [What is LLV8?](Home)
-* [Introduction](Introduction)
 * [Design documentation](Design doc)
 * Usage
    * Building from Source
