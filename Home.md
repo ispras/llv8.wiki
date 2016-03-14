@@ -7,4 +7,4 @@ V8 is Google's open source high-performance JavaScript engine, written in C++ an
 
 The LLVM Project is an open sourct collection of modular and reusable compiler and toolchain technologies.
 
-**Quick links:** [Introduction](Introduction) | [LLV8 design doc](Design doc).
+**Quick links:** [LLV8 design doc](Design doc).
