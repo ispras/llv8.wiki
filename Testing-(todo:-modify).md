@@ -7,6 +7,7 @@ simply run
 ```
 ./llv8-regtests/runtests.py --exclude=c++ $D8_PATH/d8
 ```
+from v8's root directory.
 
 ## Running the V8 tests
 
