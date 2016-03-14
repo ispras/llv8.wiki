@@ -2,7 +2,7 @@ V8 includes a test framework that allows you to test the engine. The framework l
 
 ## LLV8 regression tests
 
-To start llv8 testing simply run
+To initiate llv8 testing simply run
 ```
 ./llv8-regtests/runtests.py --exclude=c++ $D8_PATH/d8
 ```
