@@ -1,5 +1,13 @@
 V8 includes a test framework that allows you to test the engine. The framework lets you run both our own test suites that are included with the source code and others, currently only the Mozilla tests.
 
+## LLV8 regression tests
+
+simply run 
+
+```
+./llv8-regtests/runtests.py --exclude=c++ $D8_PATH/d8
+```
+
 ## Running the V8 tests
 
 Before you run the tests, you will have to build V8 with GYP using the instructions [here](http://code.google.com/p/v8-wiki/wiki/BuildingWithGYP)
