@@ -11,4 +11,6 @@ The LLVM Project is an open source collection of modular and reusable compiler a
 
 LLV8 is an experimental top-tier compiler for V8. It leverages the power of LLVM MCJIT to produce highly optimized code. It is supposed to be used as a third tier for cases where it makes sense to spend more time compiling to achieve higher throughput.
 
+LLV8 (backend) is implemented as a patch to V8 and it cannot function without the virtual machine. Although LLV8 is only a fraction of the entire patched VM, we also refer to the whole thing (our fork of V8) as LLV8.
+
 **Quick links:** [LLV8 design doc](Design doc) | [Current state of the project](Current state).
