@@ -8,7 +8,12 @@ For more information see our [list of issues](https://github.com/ispras/llv8/iss
 ## Profit?
 Talking about speed-ups might be a bit early, because the right time for optimization is just about to come. However what we have observed so far is that the performance of the code is pretty much the same as for Crankshaft. 
 
-Compile times (not surprisingly) are much larger (we are using the standard `-O3` both for the set of IR transformation passes and for backend optimization level). To give some numbers, the compile times can be about 400 ms (llvm) vs. 10 ms (crankshaft) for a medium-sized asm.js program.
+Compile times (not surprisingly) are much larger. To give some numbers, the compile times can be about 400 ms (llvm) vs. 10 ms (crankshaft) for a medium-sized asm.js program. One of the reasons for such long compile times is that we are using the standard `-O3` set of IR transformation passes of which we really only need a few. 
+
+We've had measurable speed-ups on some tests (again, this information here is only to give readers a feel of what's going on):
+```
+add the tests
+```
 
 ## Failing tests
 21 out of 160 tests are failing in `llv8-regtests` (going to post the list later).
