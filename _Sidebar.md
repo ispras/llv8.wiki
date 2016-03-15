@@ -1,5 +1,6 @@
 * [What is LLV8?](Home)
 * [Design documentation](Design doc)
+* [Current state of the project](Current state)
 * Usage
    * Building from Source
       * [Building with Gyp](Building with Gyp)
