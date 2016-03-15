@@ -1,4 +1,4 @@
-V8 includes a test framework that allows you to test the engine. The framework lets you run both our own test suites that are included with the source code and others, currently only the Mozilla tests. LLV8 cannot currently compile the entire JavaScript, so at the moment we care about a different set of tests.
+V8 includes a test framework that allows you to test the engine. The framework lets you run both V8's own test suites that are included with the source code and others, currently only the Mozilla tests. LLV8 cannot currently compile the entire JavaScript, so at the moment we care about a different set of tests.
 
 ## LLV8 regression tests
 
