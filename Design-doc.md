@@ -36,4 +36,6 @@ Another complication is interaction with the GC. V8's GC expects the stack frame
   * LLVM might use preallocation of stack slots and later mov callee's arguments to the slots rather than pushing the exact number of arguments onto the stack right before the call. We store the necessary information (number of parameters for each call) in safepoint tables and use it to avoid dereferencing garbage if the code is llvmed.
 
 ## OSR Entry
-LLVM only supports one entry point per function. FTL JIT solved this problem by having two slightly different copies of a function. We only compile a function once. An additional register is passed to the function indicating whether it's a normal call or an OSR entry. 
+LLVM only supports one entry point per function. FTL JIT solved this problem by having two slightly different copies of a function. We only compile a function once. An additional register is passed to the function indicating whether it's a normal call or an OSR entry.
+
+[[images/full_codegen_llvm_osr.jpg]]
