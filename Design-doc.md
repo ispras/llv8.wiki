@@ -28,6 +28,6 @@ For some reason V8 uses a lot of different calling conventions for calling Stubs
 
 Another caveat is interaction with the GC. V8's GC expects the stack frames to have a certain layout as it wants to walk the call stack and collect pointers. We've done some work to conform:
   * RPB, RSI (context) and RDI (the function) are always saved onto the stack
-  * LLVM might use preallocation of stack slots and later mov callee's arguments to the slots rather than pushing the exact number of arguments onto the stack right before the call. We store the necessary information (number of parameters for each call) in safepoint tables and use it if the code is llvmed.
+  * LLVM might use preallocation of stack slots and later mov callee's arguments to the slots rather than pushing the exact number of arguments onto the stack right before the call. We store the necessary information (number of parameters for each call) in safepoint tables and use it to avoid dereferencing garbage if the code is llvmed.
 
 ## OSR Entry
