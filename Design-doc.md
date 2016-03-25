@@ -1,15 +1,28 @@
-#Design documentation
-
+# Design documentation
 As of now, llv8 can compile a rather large subset of JavaScript features including arithmetic, control flow operations, object manipulation, arrays and whatnot (although some cases remain unimplemented). The most challenging issues have been safepoints, relocations, deoptimization, inlining support and proper ABI. This document provides a high-level architectural overview and goes into some detail on each of these topics.
 
-##Overview
+This document assumes the reader is already familiar with V8 internals.
 
-##Relocations
+## Overview
+Basically LLV8 takes the Hydrogen graph with known type representations for all the values and loweres all the nodes to LLVM IR in the same fashion they have been normally lowered to Lithium. However since the code generation is now relinquished to another compiler we have little control over the process. We can modify LLVM's source, of course, and in some cases we do, but the point here is that we don't know exactly what the machine code will look like until after the compilation is finished. And it is the most prominent difference between LLV8's and Lithium's lowering processes. The information we want usually can be extracted after the LLVM IR has been compiled to native code from the generated [Stack Map](http://llvm.org/docs/StackMaps.html) section.
 
-##Deoptimization
+## Relocations
 
-##Safepoints
+## Deoptimization
+In order to properly perform OSR exit (eager deoptimization) we need to take care of two things:
+  1. Generate the checks of speculative assumptions and jump to a certain routine which will replace the code if they do not hold;
+  2. Determine the state the Full Codegen's stack VM should end up in after such transition.
 
-##Inlining
+The first is fairly straightforward (nothing new here).
 
-##Application binary interface
+We use the same mechanism of Environments (see `LLVMEnvironment`) as Crankshaft does to do the second. The values Full Codegen is going to need are recorded into a Stack Map and after the compilation is finished a `TranslationBuffer` is filled with the values from the Stack Map and appended to the code object as usual.
+
+TODO: dematerialized objects are not supported at the moment of this writing.
+
+## Safepoints
+
+## Inlining
+
+## Application binary interface
+
+## OSR Entry
