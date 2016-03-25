@@ -6,7 +6,7 @@ This document assumes the reader is already familiar with V8's architecture to s
 ## Overview
 Basically LLV8 takes the Hydrogen graph with known type representations for all the values and loweres all the nodes to LLVM IR in the same fashion they have been normally lowered to Lithium. However since the code generation is now relinquished to another compiler we have little control over the process. We can modify LLVM's source, of course, and in some cases we do, but the point here is that we don't know exactly what the machine code will look like until after the compilation is finished. And it is the most prominent difference between LLV8's and Lithium's lowering processes. The information we want usually can be extracted after the LLVM IR has been compiled to native code from the generated [Stack Map](http://llvm.org/docs/StackMaps.html) section.
 
-LLV8 is supposed to be the third-tier compiler for V8. To enable this use-case one has to add execution counters to crankshafted code and tiering-up from Crankshaft. Right now LLV8 is used as an alternative second-tier backend.
+LLV8 is supposed to be a third-tier compiler for V8. To enable this use-case one has to add execution counters to crankshafted code and tiering-up from Crankshaft. Right now LLV8 is used as an alternative second-tier backend.
 
 ## Relocations
 
