@@ -22,7 +22,7 @@ We use the same mechanism of Environments (see `LLVMEnvironment`) as Crankshaft 
 TODO: dematerialized objects are not supported at the moment of this writing.
 
 ## Safepoints
-The sets of live values are computed using SSA representation (LLVM IR).
+The sets of live values are computed using SSA representation (LLVM IR). We use the experimental [gc.statepoint intrinsics](http://llvm.org/docs/Statepoints.html) and utility passes.
 
 ## Inlining
 Inlining itself is done by V8 on the Hydrogen graph (before it is passed to LLV8). The difficulty is only in de-inlining as a deoptimization happens. It is supported, and it is nothing novel. Same stuff as in Crankshaft.
