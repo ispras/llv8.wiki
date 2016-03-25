@@ -8,8 +8,6 @@ Basically LLV8 takes the Hydrogen graph with known type representations for all 
 
 LLV8 is supposed to be a third-tier compiler for V8. To enable this use-case one has to add execution counters to crankshafted code and tiering-up from Crankshaft. Right now LLV8 is used as an alternative second-tier backend.
 
-## Relocations
-
 ## Deoptimization
 In order to properly perform OSR exit (eager deoptimization) we need to take care of two things:
   1. Generate the checks of speculative assumptions and jump to a certain routine which will replace the code if they do not hold;
@@ -20,6 +18,9 @@ The first is fairly straightforward (nothing new here).
 We use the same mechanism of Environments (see `LLVMEnvironment`) as Crankshaft does to do the second. The locations of values (stack slot / register) Full Codegen is going to need are recorded into a Stack Map and after the compilation is finished a `TranslationBuffer` is filled with the values from the Stack Map and appended to the code object as usual.
 
 TODO: dematerialized objects are not supported at the moment of this writing.
+
+## Relocations
+For the most part we gracefully use the aforementioned Stack Map functionality, namely the `patchpoint` intrinsic for handling i.e. code relocations. 
 
 ## Safepoints
 The sets of live values are computed using SSA representation (LLVM IR). We use the experimental [gc.statepoint intrinsics](http://llvm.org/docs/Statepoints.html) and utility passes.
