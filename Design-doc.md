@@ -6,8 +6,6 @@ This document assumes the reader is already familiar with V8's architecture.
 ## Overview
 Basically LLV8 takes the Hydrogen graph with known type representations for all the values and loweres all the nodes to LLVM IR in the same fashion they have been normally lowered to Lithium. However since the code generation is now relinquished to another compiler we have little control over the process. We can modify LLVM's source, of course, and in some cases we do, but the point here is that we don't know exactly what the machine code will look like until after the compilation is finished. And it is the most prominent difference between LLV8's and Lithium's lowering processes. The information we want usually can be extracted after the LLVM IR has been compiled to native code from the generated [Stack Map](http://llvm.org/docs/StackMaps.html) section.
 
-
-
 ## Relocations
 
 ## Deoptimization
@@ -26,5 +24,10 @@ TODO: dematerialized objects are not supported at the moment of this writing.
 ## Inlining
 
 ## Application binary interface
+For some reason V8 uses a lot of different calling conventions for calling Stubs. They are implemented in our fork of LLVM. See [here](https://github.com/ispras/llvm-for-v8/blob/llv8/lib/Target/X86/X86CallingConv.td).
+
+Another caveat is interaction with the GC. V8's GC expects the stack frames to have a certain layout as it wants to walk the call stack and collect pointers. We've done some work to conform:
+  * RPB, RSI (context) and RDI (the function) are always saved onto the stack
+  * LLVM might use preallocation of stack slots and later mov callee's arguments to the slots rather than pushing the exact number of arguments onto the stack right before the call. We store the necessary information (number of parameters for each call) in safepoint tables and use it if the code is llvmed.
 
 ## OSR Entry
