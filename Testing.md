@@ -10,7 +10,7 @@ from v8's root directory. Takes about 10-15 minutes on a modern x64 machine.
 
 ## V8 tests
 
-**This section doesn't apply right now**. However it might once we resolve [#1](../../issues/1).
+**This section doesn't apply right now**. However it might once we resolve [#1](../issues/1).
 
 > You can also run tests manually:
 > ```
