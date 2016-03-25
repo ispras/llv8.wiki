@@ -22,6 +22,7 @@ TODO: dematerialized objects are not supported at the moment of this writing.
 ## Safepoints
 
 ## Inlining
+Inlining itself is done by V8 on Hydrogen (before it is passed to LLV8). The difficulty is only in de-inlining as a deoptimization happens. It is supported, but nothing unique here. Same stuff as in Crankshaft.
 
 ## Application binary interface
 For some reason V8 uses a lot of different calling conventions for calling Stubs. They are implemented in our fork of LLVM. See [here](https://github.com/ispras/llvm-for-v8/blob/llv8/lib/Target/X86/X86CallingConv.td).
