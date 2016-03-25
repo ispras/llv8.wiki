@@ -20,7 +20,7 @@ We use the same mechanism of Environments (see `LLVMEnvironment`) as Crankshaft 
 TODO: dematerialized objects are not supported at the moment of this writing.
 
 ## Relocations
-For the most part we gracefully use the aforementioned Stack Map functionality, namely the `patchpoint` intrinsic for handling i.e. code relocations. We also do one gross thing (see [#5](../../issues/5)), but it's not conceptual. Again, to get the relocation information we review what we've got after LLVM's code generation.
+For the most part we gracefully use the aforementioned Stack Map functionality, namely the `patchpoint` intrinsic for handling i.e. code relocations. We also do one gross thing (see [#5](../issues/5)), but it's not conceptual. Again, to get the relocation information we review what we've got after LLVM's code generation.
 
 ## Safepoints
 The sets of live values are computed using SSA representation (LLVM IR). We use the experimental [gc.statepoint intrinsics](http://llvm.org/docs/Statepoints.html) and utility passes.
