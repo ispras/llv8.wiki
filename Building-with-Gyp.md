@@ -6,7 +6,7 @@ git clone https://github.com/ispras/llvm-for-v8.git
 mkdir build-llvm
 cd build-llvm
 ../llvm-for-v8/configure --enable-assertions --enable-optimized --disable-zlib
-make -j8
+make -j9
 sudo make install # Note: this installs the built version of llvm system-wide
 ```
 You can in theory pass `--prefix` to configure or not install llvm at all and use it from the build directory, because all you need to build llv8 is the `llvm-configure` of this freshly built llvm in your `$PATH`.
