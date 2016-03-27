@@ -2,8 +2,7 @@
 * [Design documentation](Design doc)
 * [Current state of the project](Current state)
 * Usage
-   * Building from Source
-      * [Building with Gyp](Building with Gyp)
+   * [Building with Gyp](Building with Gyp)
    * Running LLV8
 * Contributing
    * [Cpp Style Guide](Cpp Style Guide)
