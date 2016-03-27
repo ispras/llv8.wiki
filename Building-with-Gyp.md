@@ -14,7 +14,23 @@ But this makes the subsequent compilation of llv8 a bit more involved (the C++ c
 
 ## V8 (LLV8)
 
+The easiest way is to follow the process of building regular V8, adding the LLV8 branch as a remote.
+
+Install [depot_tools](http://www.chromium.org/developers/how-tos/install-depot-tools):
 ```
-cd ../ # Return from llvm build directory.
+git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
+export PATH=`pwd`/depot_tools:"$PATH"
+```
+Fetch all the code:
+```
+fetch v8
+cd v8
+git remote add llv8 https://github.com/ispras/llv8.git
+git pull llv8 llv8
+git checkout llv8
+gclient sync
+```
+Finally, run make (substitute 'debug' for 'release' if you'd like to test performance):
+```
 make x64.debug -j9 i18nsupport=off gdbjit=off
 ```
