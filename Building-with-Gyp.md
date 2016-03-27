@@ -8,4 +8,4 @@ make -j8
 sudo make install # Note: this installs the built version of llvm system-wide
 ```
 You can in theory pass `--prefix` to configure or not install llvm at all and use it from the build directory, because all you need to build llv8 is the `llvm-configure` of this freshly built llvm. 
-But this makes the subsequent compilation of llv8 a bit more involved. 
+But this makes the subsequent compilation of llv8 a bit more involved (the C++ compiler spews warnings-errors as it compiles LLVM headers).
