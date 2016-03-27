@@ -30,7 +30,7 @@ git pull llv8 llv8
 git checkout llv8
 gclient sync
 ```
-Finally, run make (substitute 'release' for 'debug' if you'd like to test performance):
+Finally, run make (substitute "release" for "debug" if you'd like to test performance):
 ```
 make x64.debug -j9 i18nsupport=off gdbjit=off
 ```
