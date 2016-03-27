@@ -15,5 +15,6 @@ But this makes the subsequent compilation of llv8 a bit more involved (the C++ c
 ## V8 (LLV8)
 
 ```
+cd ../ # Return from llvm build directory.
 make x64.debug -j9 i18nsupport=off gdbjit=off
 ```
