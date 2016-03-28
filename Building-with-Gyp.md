@@ -34,3 +34,7 @@ Finally, run make (substitute "release" for "debug" if you'd like to test perfor
 ```
 make x64.debug -j9 i18nsupport=off gdbjit=off
 ```
+
+## Caveats
+By default v8's make uses the clang compiler from `v8/third_party/llvm-build/Release+Asserts/bin`.
+If you use different compilers for building llvm and v8, make sure they use the same C++11 ABI.
