@@ -28,5 +28,26 @@ As the tables show, we modified the tests to do more iterations in order to run 
 ## Failing tests
 21 out of 160 tests are failing in `llv8-regtests` 
 ```
-(going to post the list later).
+21/167 tests failed
+llv8-regtests/LongSpider/math-partial-sums/math-partial-sums.js
+llv8-regtests/LongSpider/math-partial-sums/mwe/math-partial-sums.js
+llv8-regtests/LongSpider/string-base64/toBase64/string-base64.js
+llv8-regtests/LongSpider/string-base64/base64ToString/string-base64.js
+llv8-regtests/LongSpider/3d-raytrace/Triangle.intersect/3d-raytrace.js
+llv8-regtests/LongSpider/3d-cube/Rotate/3d-cube.js
+llv8-regtests/LongSpider/3d-cube/translate/3d-cube.js
+llv8-regtests/LongSpider/access-binary-trees/buttomup/mwe/access-binary-trees.js
+llv8-regtests/LongSpider/string-fasta/fastaRandom/string-fasta.js
+llv8-regtests/LongSpider/crypto-aes/KeyExpansion/crypto-aes.js
+llv8-regtests/LongSpider/crypto-aes/escCtrlChars/crypto-aes.js
+llv8-regtests/LongSpider/crypto-aes/AESDecryptCtr/crypto-aes.js
+llv8-regtests/LongSpider/math-spectral-norm/Atu/math-spectral-norm.js
+llv8-regtests/LongSpider/math-spectral-norm/Au/math-spectral-norm.js
+llv8-regtests/LongSpider/math-spectral-norm/AtAu/math-spectral-norm.js
+llv8-regtests/LongSpider/string-tagcloud/string-tagcloud.js
+llv8-regtests/LongSpider/3d-morph/3d-morph.js
+llv8-regtests/math-tests/mathPow/mathPow.js
+llv8-regtests/asmjs-jetstream/richards/run.js
+llv8-regtests/asmjs-jetstream/richards/richards.js
+llv8-regtests/asmjs-jetstream/gcc-loops/a.out.js
 ```
