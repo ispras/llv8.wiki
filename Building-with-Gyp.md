@@ -1,6 +1,6 @@
 ## LLVM
 
-First you need to check out and build our version of LLVM (_If you are familiar with the process, just build LLVM as usual_):
+First you need to check out and build our version of LLVM:
 ```
 git clone https://github.com/ispras/llvm-for-v8.git
 mkdir build-llvm
