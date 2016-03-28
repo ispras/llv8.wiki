@@ -12,13 +12,14 @@ Compile times (not surprisingly) are much larger. To give some numbers, the comp
 
 We've had measurable speed-ups on some tests (again, this information here is only to give the readers a feel of what's going on):
 
-`bitops-bits-in-byte` from SunSpider/LongSpider:
 
-|| original *      | original * 1000 |
-|---|---|---|
-| **Total execution time using Crankshaft, s**  | 0.19 | 1.88       |
-| **Total execution time using LLV8, s**        | 0.09 | 0.54       |
-| **Speedup**                                   | 2.11 | 3.48       |
+
+|`bitops-bits-in-byte`  |||
+|---|:---:|:---:|
+|Number of iterations| Original x 100     | Original x 1000 |
+| Total execution time using Crankshaft, s  | 0.19 | 1.88       |
+| Total execution time using LLV8, s        | 0.09 | 0.54       |
+| Speedup                                   | **2.11** | **3.48**       |
 
 This test benefits from the loop unrolling optimization present in the set of LLVM optimization passes.
 
