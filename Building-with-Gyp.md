@@ -37,4 +37,4 @@ make x64.debug -j9 i18nsupport=off gdbjit=off
 
 ## Caveats
 By default v8's make uses the clang compiler from `v8/third_party/llvm-build/Release+Asserts/bin`.
-If you use different compilers for building llvm and v8, make sure they conform to the same ABI. Newer versions of gcc use C++11 ABI by default, the behavior is controlled with the `_GLIBCXX_USE_CXX11_ABI` flag. 
+If you use different compilers for building llvm and v8, make sure they conform to the same ABI. Newer versions of g++ use C++11 ABI by default, the behavior is controlled with the `_GLIBCXX_USE_CXX11_ABI` flag. 
