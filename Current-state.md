@@ -23,6 +23,13 @@ We've had measurable speed-ups on some tests (again, this information here is on
 
 This test benefits from the loop unrolling optimization present in the set of LLVM optimization passes.
 
+|`3d-cube`  ||||
+|---|:---:|:---:|:---:|
+|Number of iterations                        | Original | Original x 5 | Original x 10 |
+| Total execution time using Crankshaft, ms  | 100      | 391          | 842
+| Total execution time using LLV8, ms        | 85       | 177          | 325
+| Speedup                                    | **1.18** | **2.21**     | **2.59**
+
 As the tables show, we modified the tests to do more iterations in order to run longer.
 
 ## Failing tests
