@@ -11,9 +11,15 @@ Talking about speed-ups might be a bit early, because the right time for optimiz
 Compile times (not surprisingly) are much larger. To give some numbers, the compile times can be about 400 ms (llvm) vs. 10 ms (crankshaft) for a medium-sized asm.js program. One of the reasons for such long compile times is that we are using the standard `-O3` set of IR transformation passes of which we really only need a few. 
 
 We've had measurable speed-ups on some tests (again, this information here is only to give readers a feel of what's going on):
-```
-add the tests
-```
+`bitops-bits-in-byte` from SunSpider/LongSpider:
+| Number of iterations                      | * 1000     | Cool  |
+| ------------------------------------------|------------| ------|
+| Total execution time using Crankshaft, s  | 1.88       | $1600 |
+| Total execution time using LLV8, s        | 0.54       |   $12 |
+| Speedup                                   | 3.48       |    $1 |
+This test benefits from the loop unrolling optimization present in the set of LLVM optimization passes.
+
+As the tables show, we modified the tests to do more iterations in order to run longer.
 
 ## Failing tests
 21 out of 160 tests are failing in `llv8-regtests` 
