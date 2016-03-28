@@ -12,4 +12,4 @@ The filter is a pattern that matches function names in this way:
 -   "name*"  only functions starting with "name" 
 -   "~"      none; the tilde is not an identifier
 
-So if you are lucky, and none of the functions in your script contain currently unsupported code, you may just supply `--llvm-filter=*`. Otherwise limit llvm compilation to a set of functions using wildcards.
+So if you are lucky, and none of the functions in your script contain currently unsupported code, you may just supply `--llvm-filter=*`. Otherwise limit llvm compilation to a function or a set of functions using wildcards.
