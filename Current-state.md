@@ -26,7 +26,7 @@ This test benefits from the loop unrolling optimization present in the set of LL
 As the tables show, we modified the tests to do more iterations in order to run longer.
 
 ## Failing tests
-21 out of 160 tests are failing in `llv8-regtests` 
+Currently failing tests:
 ```
 21/167 tests failed
 llv8-regtests/LongSpider/math-partial-sums/math-partial-sums.js
