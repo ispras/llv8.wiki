@@ -4,6 +4,7 @@
 * Usage
    * [Building with Gyp](Building with Gyp)
    * [Running LLV8](Running LLV8)
+   * [Troubleshooting](Troubleshooting)
 * Contributing
    * [Cpp Style Guide](Cpp Style Guide)
    * [Testing](Testing)
