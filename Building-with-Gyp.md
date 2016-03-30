@@ -5,7 +5,7 @@ We are going to check out sources of LLV8 and the modified LLVM. V8 (and thus LL
 The easiest way is to follow the process of building regular V8, adding the LLV8 branch as a remote.
 
 ```
-cd $LLV8_ROOT # Choose any directory you want.
+cd $LLV8_ROOT # Choose any directory you want. E.g. cd /some/dir && export LLV8_ROOT=`pwd`
 ```
 
 Install [depot_tools](http://www.chromium.org/developers/how-tos/install-depot-tools):
