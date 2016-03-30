@@ -29,6 +29,7 @@ We had to check out V8 first to obtain the clang compiler though.
 
 First you need to check out and build our version of LLVM:
 ```
+cd $LLV8_ROOT
 git clone https://github.com/ispras/llvm-for-v8.git
 mkdir build-llvm
 cd build-llvm
@@ -36,7 +37,7 @@ export CC=$LLV8_ROOT/v8/third_party/llvm-build/Release+Asserts/bin/clang
 export CXX=$LLV8_ROOT/v8/third_party/llvm-build/Release+Asserts/bin/clang++
 ../llvm-for-v8/configure --enable-assertions --enable-optimized --disable-zlib
 make -j9
-sudo make install # Note: this installs the built version of llvm system-wide
+sudo make install # Note: this installs the built version of llvm system-wide.
 ```
 You can in theory pass `--prefix` to configure or not install llvm at all and use it from the build directory, because all you need to build llv8 is the `llvm-configure` of this freshly built llvm in your `$PATH`.
 But this makes the subsequent compilation of llv8 a bit more involved (the C++ compiler spews warnings-errors as it compiles LLVM headers).
@@ -45,9 +46,9 @@ But this makes the subsequent compilation of llv8 a bit more involved (the C++ c
 
 Finally, run make (substitute "release" for "debug" if you'd like to test performance):
 ```
+cd $LLV8_ROOT/v8
 make x64.debug -j9 i18nsupport=off gdbjit=off
 ```
-
 
 ## Caveats
 By default v8's make uses the clang compiler from `v8/third_party/llvm-build/Release+Asserts/bin`.
