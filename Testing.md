@@ -4,9 +4,9 @@ V8 includes a test framework that allows you to test the engine. The framework l
 
 To initiate llv8 testing simply run
 ```
-./llv8-regtests/runtests.py --exclude=c++ $D8_PATH/d8
+$LLV8_ROOT/v8/llv8-regtests/runtests.py --exclude=c++ $D8_PATH/d8
 ```
-from v8's root directory. Takes about 10-15 minutes on a modern x64 machine.
+Takes about 10-15 minutes on a modern x64 machine.
 
 ## V8 tests
 
