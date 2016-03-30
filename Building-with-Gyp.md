@@ -27,7 +27,7 @@ We had to check out V8 first to obtain the clang compiler though.
 
 ## LLVM
 
-First you need to check out and build our version of LLVM:
+Check out and build our version of LLVM:
 ```
 cd $LLV8_ROOT
 git clone https://github.com/ispras/llvm-for-v8.git
