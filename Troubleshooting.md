@@ -14,5 +14,6 @@ Also, trace options are very helpful
 --trace-opt
 --trace-deopt
 --trace-gc
+--trace-osr
 ...
 ```
