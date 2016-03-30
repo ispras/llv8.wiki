@@ -48,6 +48,7 @@ But this makes the subsequent compilation of llv8 a bit more involved (the C++ c
 Finally, run make (substitute "release" for "debug" if you'd like to test performance):
 ```
 cd $LLV8_ROOT/v8
+export LINK="" # V8's make uses third-party linker anyway.
 make x64.debug -j9 i18nsupport=off gdbjit=off
 ```
 
