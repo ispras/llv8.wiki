@@ -8,6 +8,9 @@ Basically LLV8 takes the Hydrogen graph with known type representations for all 
 
 LLV8 is supposed to be a third-tier compiler for V8. To enable this use-case one has to add execution counters to crankshafted code and tiering-up from Crankshaft. Right now LLV8 is used as an alternative second-tier backend.
 
+## Lowering
+The lowering of Hydrogen to LLVM IR is for the most part a rewrite of `src/x64/lithium-x64.cc` and `src/x64/lithium-codegen-x64.cc` in terms of LLVM IR. Of course there are caveats (described in this document), but if one wants to implement the lowering of a new Hydrogen node, first thing they should do is look at these files.
+
 ## Deoptimization
 In order to properly perform OSR exit (eager deoptimization) we need to take care of two things:
   1. Generate the checks of speculative assumptions and jump to a certain routine which will replace the code if they do not hold;
