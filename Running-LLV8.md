@@ -1,6 +1,6 @@
 Invoke the `d8` shell passing `--llvm-filter`:
 
-`out/x64.debug/d8 --llvm-filter=foo source.js`
+`$LLV8_ROOT/v8/out/x64.debug/d8 --llvm-filter=foo source.js`
 
 The filter supports wildcards. If you are not familiar with v8 filters, here is a short reference.
 The filter is a pattern that matches function names in this way:
