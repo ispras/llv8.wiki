@@ -1,6 +1,8 @@
 Invoke the `d8` shell passing `--llvm-filter`:
 
-`$LLV8_ROOT/v8/out/x64.debug/d8 --llvm-filter=foo source.js`
+`$LLV8_ROOT/v8/out/x64.debug/d8 --llvm-filter=foo --noturbo-asm source.js`
+
+the `--noturbo-asm` switch is supplied to prevent compilation of asm.js code on Turbofan. Don't bother if `foo` is not an asm.js function.
 
 The filter supports wildcards. If you are not familiar with v8 filters, here is a short reference.
 The filter is a pattern that matches function names in this way:
