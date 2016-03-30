@@ -9,3 +9,10 @@ See if the problem is reproducible with these options:
 --nouse-osr 
 --nouse-inlining
 ```
+Also, trace options are very helpful
+```
+--trace-opt
+--trace-deopt
+--trace-gc
+...
+```
