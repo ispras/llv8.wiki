@@ -5,7 +5,9 @@ First you need to check out and build our version of LLVM:
 git clone https://github.com/ispras/llvm-for-v8.git
 mkdir build-llvm
 cd build-llvm
-CXXFLAGS="-D_GLIBCXX_USE_CXX11_ABI=0" ../llvm-for-v8/configure --enable-assertions --enable-optimized --disable-zlib
+export CC=$LLV8_ROOT/v8/third_party/llvm-build/Release+Asserts/bin/clang
+export CXX=$LLV8_ROOT/v8/third_party/llvm-build/Release+Asserts/bin/clang++
+../llvm-for-v8/configure --enable-assertions --enable-optimized --disable-zlib
 make -j9
 sudo make install # Note: this installs the built version of llvm system-wide
 ```
