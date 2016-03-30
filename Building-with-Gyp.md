@@ -1,3 +1,30 @@
+We are going to check out sources of LLV8 and the modified LLVM. V8 (and thus LLV8) comes with binaries of a clang compiler, so we are going to use it to build both LLVM and LLV8 to avoid linking problems.
+
+## Checking out LLV8
+
+The easiest way is to follow the process of building regular V8, adding the LLV8 branch as a remote.
+
+```
+cd $LLV8_ROOT # Choose any directory you want.
+```
+
+Install [depot_tools](http://www.chromium.org/developers/how-tos/install-depot-tools):
+```
+git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
+export PATH=`pwd`/depot_tools:"$PATH"
+```
+Fetch all the code:
+```
+fetch v8
+cd v8
+git remote add llv8 https://github.com/ispras/llv8.git
+git pull llv8 llv8
+git checkout llv8
+gclient sync
+```
+Note that we don't run make yet, since first we need to build LLVM libraries to link against.
+We had to check out V8 first to obtain the clang compiler though.
+
 ## LLVM
 
 First you need to check out and build our version of LLVM:
@@ -14,28 +41,13 @@ sudo make install # Note: this installs the built version of llvm system-wide
 You can in theory pass `--prefix` to configure or not install llvm at all and use it from the build directory, because all you need to build llv8 is the `llvm-configure` of this freshly built llvm in your `$PATH`.
 But this makes the subsequent compilation of llv8 a bit more involved (the C++ compiler spews warnings-errors as it compiles LLVM headers).
 
-## V8 (LLV8)
+## Building LLV8
 
-The easiest way is to follow the process of building regular V8, adding the LLV8 branch as a remote.
-
-Install [depot_tools](http://www.chromium.org/developers/how-tos/install-depot-tools):
-```
-git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
-export PATH=`pwd`/depot_tools:"$PATH"
-```
-Fetch all the code:
-```
-fetch v8
-cd v8
-git remote add llv8 https://github.com/ispras/llv8.git
-git pull llv8 llv8
-git checkout llv8
-gclient sync
-```
 Finally, run make (substitute "release" for "debug" if you'd like to test performance):
 ```
 make x64.debug -j9 i18nsupport=off gdbjit=off
 ```
+
 
 ## Caveats
 By default v8's make uses the clang compiler from `v8/third_party/llvm-build/Release+Asserts/bin`.
