@@ -2,6 +2,8 @@
 
 The only supported architecture right now is x86-64. Being a prototype, LLV8 is not able to compile all of the JavaScript at the moment. However, the working subset is substantial. And most of the conceptual issues (I believe) are resolved. Most notably, interactions of the compiled code with the garbage collector.
 
+Right now the project builds only on GNU/Linux distributions (tested under Ubuntu 14.04 and 15.10). There is no fundamental obstacle to compiling for Mac OS X, but so far it has not been done.
+
 For more information see our [list of issues](https://github.com/ispras/llv8/issues) and the [design doc](Design doc).
 
 
