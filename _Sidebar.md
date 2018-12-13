@@ -1,11 +1,11 @@
-* [What is LLV8?](Home)
-* [Design documentation](Design doc)
-* [Current state of the project](Current state)
+* [[What is LLV8?|Home]]
+* [[Design documentation]]
+* [[Current state of the project]]
 * Usage
-   * [Building with Gyp](Building with Gyp)
-   * [Running LLV8](Running LLV8)
-   * [Troubleshooting](Troubleshooting)
+   * [[Building with Gyp]]
+   * [[Running LLV8]]
+   * [[Troubleshooting]]
 * Contributing
-   * [Cpp Style Guide](Cpp Style Guide)
-   * [Testing](Testing)
+   * [[Cpp Style Guide]]
+   * [[Testing]]
 
