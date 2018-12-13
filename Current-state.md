@@ -4,7 +4,7 @@ The only supported architecture right now is x86-64. Being a prototype, LLV8 is 
 
 Right now the project builds only on GNU/Linux distributions (tested under Ubuntu 14.04 and 15.10). There is no fundamental obstacle to compiling for Mac OS X, but so far it has not been done.
 
-For more information see our [list of issues](https://github.com/ispras/llv8/issues) and the [design doc](Design doc).
+For more information see our [list of issues](https://github.com/ispras/llv8/issues) and the [[design doc|Design doc]].
 
 
 ## Profit?
