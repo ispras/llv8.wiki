@@ -1,6 +1,6 @@
 * [[What is LLV8?|Home]]
-* [[Design documentation]]
-* [[Current state of the project]]
+* [[Design documentation|Design doc]]
+* [[Current state of the project|Current state]]
 * Usage
    * [[Building with Gyp]]
    * [[Running LLV8]]
